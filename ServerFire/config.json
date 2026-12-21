@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "language": "auto",
+  "fire_minutes": 20,
+  "hot_weight": 5,
+  "grow_seconds": 45,
+  "spread_seconds": 20,
+  "spread_chance": 25,
+  "spread_radius": 150,
+  "max_fires": 12,
+  "extinguish_seconds": [
+    2,
+    3.5,
+    5
+  ],
+  "safe_seconds": 120,
+  "randomness": 60,
+  "spark_chance": 10,
+  "rekindle_chance": 15,
+  "sound": true,
+  "light": true,
+  "test_key": true
+}

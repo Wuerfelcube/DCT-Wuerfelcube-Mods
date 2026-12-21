@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "language": "auto",
+  "incident_minutes": 45,
+  "heat_minutes": 3,
+  "overload_load": 90,
+  "overload_minutes": 8,
+  "cool_minutes": 3,
+  "warn_level": 60,
+  "critical_level": 85,
+  "scram_hold_seconds": 3,
+  "scram_offline_seconds": 30,
+  "blast_radius": 2000,
+  "cleanup_cost": 250000,
+  "cleanup_hold_seconds": 8,
+  "fires": true,
+  "randomness": 50,
+  "sound": true,
+  "light": true,
+  "banner": true,
+  "test_key": true
+}

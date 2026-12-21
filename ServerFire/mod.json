@@ -1,0 +1,239 @@
+{
+  "id": "ServerFire",
+  "name": "Server Fire",
+  "version": "0.4.1",
+  "author": "Wuerfelcube",
+  "description": "Racks can catch fire, especially overloaded or badly cooled ones. The fire switches the rack off, grows and spreads to neighbouring racks until you put it out by hand (hold E).",
+  "descriptions": {
+    "de": "Server-Racks können in Brand geraten, vor allem überlastete oder schlecht gekühlte. Das Feuer schaltet das Rack ab, wird größer und greift auf benachbarte Racks über, bis du es von Hand löschst (E halten)."
+  },
+  "min_modkit": "0.8.7",
+  "multiplayer": "any",
+  "coop": "testing",
+  "settings": [
+    {
+      "key": "enabled",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Fires on",
+        "de": "Brände an"
+      }
+    },
+    {
+      "key": "language",
+      "type": "choice",
+      "default": "auto",
+      "label": {
+        "en": "Language",
+        "de": "Sprache"
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Like the game",
+            "de": "Wie im Spiel"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "de": "Deutsch"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "de": "Englisch"
+          }
+        }
+      ]
+    },
+    {
+      "key": "fire_minutes",
+      "type": "number",
+      "default": 20,
+      "min": 1,
+      "max": 240,
+      "step": 1,
+      "unit": "min",
+      "label": {
+        "en": "Average time between fires",
+        "de": "Durchschnittliche Zeit zwischen Bränden"
+      },
+      "help": {
+        "en": "On average one new fire breaks out in this time.",
+        "de": "Im Schnitt bricht in dieser Zeit ein neuer Brand aus."
+      }
+    },
+    {
+      "key": "hot_weight",
+      "type": "number",
+      "default": 5,
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "label": {
+        "en": "Risk of hot racks",
+        "de": "Risiko heißer Racks"
+      },
+      "help": {
+        "en": "How much more likely an overloaded or badly cooled rack catches fire.",
+        "de": "Wie viel wahrscheinlicher ein überlastetes oder schlecht gekühltes Rack Feuer fängt."
+      }
+    },
+    {
+      "key": "grow_seconds",
+      "type": "number",
+      "default": 45,
+      "min": 5,
+      "max": 600,
+      "step": 5,
+      "unit": "s",
+      "label": {
+        "en": "Time until a fire grows",
+        "de": "Zeit bis ein Feuer größer wird"
+      }
+    },
+    {
+      "key": "spread_seconds",
+      "type": "number",
+      "default": 20,
+      "min": 5,
+      "max": 600,
+      "step": 5,
+      "unit": "s",
+      "label": {
+        "en": "Time between spread attempts",
+        "de": "Zeit zwischen Ausbreitungsversuchen"
+      }
+    },
+    {
+      "key": "spread_chance",
+      "type": "number",
+      "default": 25,
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": {
+        "en": "Chance to spread",
+        "de": "Ausbreitungschance"
+      },
+      "help": {
+        "en": "Per neighbouring rack and attempt. A big fire spreads 1.5 times as easily.",
+        "de": "Pro Nachbar-Rack und Versuch. Ein großes Feuer breitet sich 1,5-mal so leicht aus."
+      }
+    },
+    {
+      "key": "spread_radius",
+      "type": "number",
+      "default": 150,
+      "min": 50,
+      "max": 1000,
+      "step": 10,
+      "unit": "cm",
+      "label": {
+        "en": "Spread distance",
+        "de": "Ausbreitungsabstand"
+      }
+    },
+    {
+      "key": "max_fires",
+      "type": "number",
+      "default": 12,
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "label": {
+        "en": "Most fires at once",
+        "de": "Höchstens gleichzeitige Brände"
+      }
+    },
+    {
+      "key": "randomness",
+      "type": "number",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": {
+        "en": "Randomness",
+        "de": "Zufall"
+      },
+      "help": {
+        "en": "0: every fire behaves exactly as set. 100: times, size at the start and how fierce a fire is vary a lot.",
+        "de": "0: jedes Feuer verhält sich genau wie eingestellt. 100: Zeiten, Startgröße und wie heftig ein Feuer ist, schwanken stark."
+      }
+    },
+    {
+      "key": "spark_chance",
+      "type": "number",
+      "default": 10,
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": {
+        "en": "Flying sparks",
+        "de": "Funkenflug"
+      },
+      "help": {
+        "en": "Chance per spread attempt that a rack farther away (up to 3 times the spread distance) catches fire.",
+        "de": "Chance pro Ausbreitungsversuch, dass ein weiter entferntes Rack (bis 3-facher Ausbreitungsabstand) Feuer fängt."
+      }
+    },
+    {
+      "key": "rekindle_chance",
+      "type": "number",
+      "default": 15,
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": {
+        "en": "Flare-ups",
+        "de": "Wiederaufflammen"
+      },
+      "help": {
+        "en": "Chance that a fire you put out flares up again 10 to 60 seconds later.",
+        "de": "Chance, dass ein gelöschtes Feuer 10 bis 60 Sekunden später wieder aufflammt."
+      }
+    },
+    {
+      "key": "sound",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Fire alarm sound",
+        "de": "Feueralarm-Ton"
+      }
+    },
+    {
+      "key": "light",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Flickering fire light",
+        "de": "Flackerndes Feuerlicht"
+      }
+    },
+    {
+      "key": "test_key",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Test key Ctrl+Shift+F",
+        "de": "Testtaste Strg+Umschalt+F"
+      },
+      "help": {
+        "en": "Sets the rack you look at on fire.",
+        "de": "Setzt das Rack in Brand, das du ansiehst."
+      }
+    }
+  ]
+}

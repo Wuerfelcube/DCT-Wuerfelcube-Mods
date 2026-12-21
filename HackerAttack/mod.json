@@ -1,0 +1,461 @@
+{
+  "id": "HackerAttack",
+  "name": "Hacker Attack",
+  "version": "0.5.0",
+  "author": "Wuerfelcube",
+  "description": "Hackers break in: ransomware, DDoS, data theft and crypto mining, each with its own minigame on the monitor of a security terminal you build. Port scans warn you before an attack, and the firewall can be upgraded.",
+  "descriptions": {
+    "de": "Hacker greifen an: Ransomware, DDoS, Datendiebstahl und Krypto-Mining, jeweils mit eigenem Minigame am Monitor eines Sicherheitsterminals, das du baust. Port-Scans warnen vor einem Angriff, und die Firewall lässt sich ausbauen."
+  },
+  "min_modkit": "0.8.7",
+  "multiplayer": "any",
+  "coop": "testing",
+  "settings": [
+    {
+      "key": "enabled",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Attacks on",
+        "de": "Angriffe an"
+      },
+      "help": {
+        "en": "Off: no new attacks. A running one goes on.",
+        "de": "Aus: keine neuen Angriffe. Ein laufender geht weiter."
+      }
+    },
+    {
+      "key": "language",
+      "type": "choice",
+      "default": "auto",
+      "label": {
+        "en": "Language",
+        "de": "Sprache"
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Like the game",
+            "de": "Wie im Spiel"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "de": "Deutsch"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "de": "Englisch"
+          }
+        }
+      ]
+    },
+    {
+      "key": "difficulty",
+      "type": "choice",
+      "default": "normal",
+      "label": {
+        "en": "Defence game",
+        "de": "Abwehr-Spiel"
+      },
+      "options": [
+        {
+          "value": "easy",
+          "label": {
+            "en": "Easy",
+            "de": "Leicht"
+          }
+        },
+        {
+          "value": "normal",
+          "label": {
+            "en": "Normal",
+            "de": "Normal"
+          }
+        },
+        {
+          "value": "hard",
+          "label": {
+            "en": "Hard",
+            "de": "Schwer"
+          }
+        }
+      ]
+    },
+    {
+      "key": "attack_minutes",
+      "type": "number",
+      "default": 40,
+      "min": 1,
+      "max": 600,
+      "step": 1,
+      "unit": "min",
+      "label": {
+        "en": "Average time between attacks",
+        "de": "Durchschnittliche Zeit zwischen Angriffen"
+      }
+    },
+    {
+      "key": "warnings",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Port scan warnings",
+        "de": "Vorwarnung durch Port-Scans"
+      },
+      "help": {
+        "en": "Before some attacks a scan warns you; close the hole at the terminal in time and the attack is off.",
+        "de": "Vor manchen Angriffen warnt ein Scan; schließt du die Lücke rechtzeitig am Terminal, fällt der Angriff aus."
+      }
+    },
+    {
+      "key": "warn_seconds",
+      "type": "number",
+      "default": 90,
+      "min": 15,
+      "max": 600,
+      "step": 5,
+      "unit": "s",
+      "label": {
+        "en": "Time from scan to attack",
+        "de": "Zeit vom Scan bis zum Angriff"
+      }
+    },
+    {
+      "key": "kind_ransomware",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Ransomware",
+        "de": "Ransomware"
+      }
+    },
+    {
+      "key": "kind_ddos",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "DDoS attacks",
+        "de": "DDoS-Angriffe"
+      }
+    },
+    {
+      "key": "kind_breach",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Data theft",
+        "de": "Datendiebstahl"
+      }
+    },
+    {
+      "key": "kind_cryptojack",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Crypto mining",
+        "de": "Krypto-Mining"
+      }
+    },
+    {
+      "key": "start_racks",
+      "type": "number",
+      "default": 2,
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "label": {
+        "en": "Racks locked at the start",
+        "de": "Gesperrte Racks zu Beginn"
+      },
+      "help": {
+        "en": "At level 2. Stronger hackers more.",
+        "de": "Bei Stufe 2. Stärkere Hacker mehr."
+      }
+    },
+    {
+      "key": "spread_seconds",
+      "type": "number",
+      "default": 60,
+      "min": 10,
+      "max": 600,
+      "step": 5,
+      "unit": "s",
+      "label": {
+        "en": "Time until the next rack is locked",
+        "de": "Zeit bis zum nächsten gesperrten Rack"
+      }
+    },
+    {
+      "key": "max_racks",
+      "type": "number",
+      "default": 20,
+      "min": 1,
+      "max": 200,
+      "step": 1,
+      "label": {
+        "en": "Most racks locked at once",
+        "de": "Höchstens gesperrte Racks"
+      }
+    },
+    {
+      "key": "steal_per_minute",
+      "type": "number",
+      "default": 2000,
+      "min": 0,
+      "max": 100000,
+      "step": 500,
+      "unit": "$",
+      "label": {
+        "en": "Damage per rack and minute",
+        "de": "Schaden pro Rack und Minute"
+      },
+      "help": {
+        "en": "Ransomware: stolen per locked rack. Mining: 75 % of it as power costs. DDoS: 3 times as lost sales. Times the level.",
+        "de": "Ransomware: gestohlen pro gesperrtem Rack. Mining: 75 % davon als Stromkosten. DDoS: dreifach als Umsatzverlust. Mal Stufe."
+      }
+    },
+    {
+      "key": "ransom",
+      "type": "number",
+      "default": 60000,
+      "min": 0,
+      "max": 10000000,
+      "step": 10000,
+      "unit": "$",
+      "label": {
+        "en": "Ransom",
+        "de": "Lösegeld"
+      },
+      "help": {
+        "en": "Times the hackers' level. An anti-DDoS service costs half. 0: no button.",
+        "de": "Mal Stufe der Hacker. Ein Anti-DDoS-Dienst kostet die Hälfte. 0: kein Knopf."
+      }
+    },
+    {
+      "key": "give_up_minutes",
+      "type": "number",
+      "default": 15,
+      "min": 1,
+      "max": 120,
+      "step": 1,
+      "unit": "min",
+      "label": {
+        "en": "Hackers leave after",
+        "de": "Hacker ziehen ab nach"
+      }
+    },
+    {
+      "key": "wave_every",
+      "type": "number",
+      "default": 30,
+      "min": 5,
+      "max": 600,
+      "step": 5,
+      "unit": "s",
+      "label": {
+        "en": "DDoS: time between waves",
+        "de": "DDoS: Zeit zwischen Wellen"
+      }
+    },
+    {
+      "key": "wave_seconds",
+      "type": "number",
+      "default": 12,
+      "min": 2,
+      "max": 120,
+      "step": 1,
+      "unit": "s",
+      "label": {
+        "en": "DDoS: length of a wave",
+        "de": "DDoS: Dauer einer Welle"
+      },
+      "help": {
+        "en": "How long a wave knocks racks out.",
+        "de": "So lange legt eine Welle Racks lahm."
+      }
+    },
+    {
+      "key": "upload_minutes",
+      "type": "number",
+      "default": 5,
+      "min": 0.5,
+      "max": 120,
+      "step": 0.5,
+      "unit": "min",
+      "label": {
+        "en": "Data theft: upload time",
+        "de": "Datendiebstahl: Dauer des Uploads"
+      },
+      "help": {
+        "en": "At level 1. Stronger hackers are faster.",
+        "de": "Bei Stufe 1. Stärkere Hacker sind schneller."
+      }
+    },
+    {
+      "key": "breach_fine",
+      "type": "number",
+      "default": 150000,
+      "min": 0,
+      "max": 10000000,
+      "step": 10000,
+      "unit": "$",
+      "label": {
+        "en": "Data theft: fine for the leak",
+        "de": "Datendiebstahl: Strafe für das Datenleck"
+      },
+      "help": {
+        "en": "Times the hackers' level.",
+        "de": "Mal Stufe der Hacker."
+      }
+    },
+    {
+      "key": "fires",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Mining racks can burn (Server Fire)",
+        "de": "Mining-Racks können brennen (Server Fire)"
+      },
+      "help": {
+        "en": "Needs Server Fire 0.2.1 or newer.",
+        "de": "Braucht Server Fire 0.2.1 oder neuer."
+      }
+    },
+    {
+      "key": "fire_chance",
+      "type": "number",
+      "default": 4,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": {
+        "en": "Fire chance per mining rack and minute",
+        "de": "Brandrisiko pro Mining-Rack und Minute"
+      }
+    },
+    {
+      "key": "lockout_seconds",
+      "type": "number",
+      "default": 20,
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "unit": "s",
+      "label": {
+        "en": "Terminal locked after a lost round",
+        "de": "Terminal gesperrt nach verlorener Runde"
+      }
+    },
+    {
+      "key": "fail_spread",
+      "type": "number",
+      "default": 2,
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "label": {
+        "en": "Extra racks after a lost round",
+        "de": "Zusätzliche Racks nach verlorener Runde"
+      }
+    },
+    {
+      "key": "safe_minutes",
+      "type": "number",
+      "default": 10,
+      "min": 0,
+      "max": 120,
+      "step": 1,
+      "unit": "min",
+      "label": {
+        "en": "Quiet time after an attack",
+        "de": "Ruhezeit nach einem Angriff"
+      }
+    },
+    {
+      "key": "switch_off",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Attacks switch racks off",
+        "de": "Angriffe schalten Racks aus"
+      },
+      "help": {
+        "en": "Ransomware locks racks, DDoS waves knock them out. Off: the racks keep running, the attacks only cost money.",
+        "de": "Ransomware sperrt Racks, DDoS-Wellen legen sie lahm. Aus: Die Racks laufen weiter, die Angriffe kosten nur Geld."
+      }
+    },
+    {
+      "key": "alarm_repeat",
+      "type": "number",
+      "default": 60,
+      "min": 0,
+      "max": 600,
+      "step": 10,
+      "unit": "s",
+      "label": {
+        "en": "Repeat the alarm every",
+        "de": "Alarm wiederholen alle"
+      },
+      "help": {
+        "en": "While an attack runs. 0: only once.",
+        "de": "Solange ein Angriff läuft. 0: nur einmal."
+      }
+    },
+    {
+      "key": "randomness",
+      "type": "number",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": {
+        "en": "Randomness",
+        "de": "Zufall"
+      },
+      "help": {
+        "en": "How much attacks differ from each other.",
+        "de": "Wie stark sich Angriffe unterscheiden."
+      }
+    },
+    {
+      "key": "sound",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Sounds",
+        "de": "Töne"
+      }
+    },
+    {
+      "key": "light",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Warning lights",
+        "de": "Warnlichter"
+      }
+    },
+    {
+      "key": "test_key",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Test keys Ctrl+Shift+H / G / J / U / I",
+        "de": "Testtasten Strg+Umschalt+H / G / J / U / I"
+      },
+      "help": {
+        "en": "H: attack now (each press the next kind). G: port scan. J: end it. U: terminal from anywhere. I: test the display.",
+        "de": "H: Angriff jetzt (jedes Mal die nächste Art). G: Port-Scan. J: beenden. U: Terminal von überall. I: Anzeige testen."
+      }
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "id": "ReactorMeltdown",
+  "name": "Reactor Meltdown",
+  "version": "0.3.0",
+  "author": "Wuerfelcube",
+  "description": "Reactors can have a malfunction and heat up. Shut them down in time (hold E), or the core melts: every rack it feeds and every rack around goes dark until you decontaminate the site.",
+  "descriptions": {
+    "de": "Reaktoren können einen Störfall bekommen und sich aufheizen. Schalte sie rechtzeitig ab (E halten), sonst schmilzt der Kern: alle angeschlossenen Racks und alle Racks in der Nähe fallen aus, bis du den Reaktor dekontaminierst."
+  },
+  "min_modkit": "0.8.7",
+  "multiplayer": "any",
+  "coop": "testing",
+  "settings": [
+    {
+      "key": "enabled",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Malfunctions on",
+        "de": "Störfälle an"
+      },
+      "help": {
+        "en": "Off: no new malfunctions. Hot or molten reactors stay as they are.",
+        "de": "Aus: keine neuen Störfälle. Heiße oder geschmolzene Reaktoren bleiben, wie sie sind."
+      }
+    },
+    {
+      "key": "language",
+      "type": "choice",
+      "default": "auto",
+      "label": {
+        "en": "Language",
+        "de": "Sprache"
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Like the game",
+            "de": "Wie im Spiel"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "de": "Deutsch"
+          }
+        },
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "de": "Englisch"
+          }
+        }
+      ]
+    },
+    {
+      "key": "incident_minutes",
+      "type": "number",
+      "default": 45,
+      "min": 1,
+      "max": 600,
+      "step": 1,
+      "unit": "min",
+      "label": {
+        "en": "Average time between malfunctions",
+        "de": "Durchschnittliche Zeit zwischen Störfällen"
+      },
+      "help": {
+        "en": "On average one reactor gets a malfunction in this time. Busy and worn reactors more often.",
+        "de": "Im Schnitt bekommt in dieser Zeit ein Reaktor einen Störfall. Stark ausgelastete und abgenutzte öfter."
+      }
+    },
+    {
+      "key": "heat_minutes",
+      "type": "number",
+      "default": 3,
+      "min": 0.5,
+      "max": 30,
+      "step": 0.5,
+      "unit": "min",
+      "label": {
+        "en": "Time from malfunction to meltdown",
+        "de": "Zeit vom Störfall bis zur Kernschmelze"
+      },
+      "help": {
+        "en": "At half load. Full load and wear make it faster.",
+        "de": "Bei halber Last. Volle Last und Verschleiß machen es schneller."
+      }
+    },
+    {
+      "key": "overload_load",
+      "type": "number",
+      "default": 90,
+      "min": 50,
+      "max": 101,
+      "step": 1,
+      "unit": "%",
+      "label": {
+        "en": "Overload from",
+        "de": "Überlastung ab"
+      },
+      "help": {
+        "en": "Above this load a reactor heats up even without a malfunction. 101: never.",
+        "de": "Über dieser Auslastung heizt sich ein Reaktor auch ohne Störfall auf. 101: nie."
+      }
+    },
+    {
+      "key": "overload_minutes",
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 120,
+      "step": 1,
+      "unit": "min",
+      "label": {
+        "en": "Time to meltdown at full load",
+        "de": "Zeit bis zur Kernschmelze bei Volllast"
+      }
+    },
+    {
+      "key": "cool_minutes",
+      "type": "number",
+      "default": 3,
+      "min": 0.5,
+      "max": 60,
+      "step": 0.5,
+      "unit": "min",
+      "label": {
+        "en": "Time to cool down",
+        "de": "Zeit zum Abkühlen"
+      },
+      "help": {
+        "en": "From 100 % to cold, once the malfunction is over.",
+        "de": "Von 100 % bis kalt, wenn kein Störfall mehr ist."
+      }
+    },
+    {
+      "key": "warn_level",
+      "type": "number",
+      "default": 60,
+      "min": 10,
+      "max": 95,
+      "step": 5,
+      "unit": "%",
+      "label": {
+        "en": "Warning at",
+        "de": "Warnung ab"
+      }
+    },
+    {
+      "key": "critical_level",
+      "type": "number",
+      "default": 85,
+      "min": 15,
+      "max": 99,
+      "step": 1,
+      "unit": "%",
+      "label": {
+        "en": "Critical at",
+        "de": "Kritisch ab"
+      }
+    },
+    {
+      "key": "scram_hold_seconds",
+      "type": "number",
+      "default": 3,
+      "min": 1,
+      "max": 30,
+      "step": 0.5,
+      "unit": "s",
+      "label": {
+        "en": "Hold E for shutdown",
+        "de": "E halten für Notabschaltung"
+      }
+    },
+    {
+      "key": "scram_offline_seconds",
+      "type": "number",
+      "default": 30,
+      "min": 0,
+      "max": 600,
+      "step": 5,
+      "unit": "s",
+      "label": {
+        "en": "Power gone after shutdown",
+        "de": "Stromausfall nach Notabschaltung"
+      },
+      "help": {
+        "en": "How long the racks fed by the reactor have no power after a shutdown.",
+        "de": "So lange haben die vom Reaktor versorgten Racks nach einer Notabschaltung keinen Strom."
+      }
+    },
+    {
+      "key": "blast_radius",
+      "type": "number",
+      "default": 2000,
+      "min": 0,
+      "max": 5000,
+      "step": 100,
+      "unit": "cm",
+      "label": {
+        "en": "Blast radius",
+        "de": "Explosionsradius"
+      },
+      "help": {
+        "en": "Racks this close to a molten reactor go dark too.",
+        "de": "Racks so nah am geschmolzenen Reaktor fallen ebenfalls aus."
+      }
+    },
+    {
+      "key": "cleanup_cost",
+      "type": "number",
+      "default": 250000,
+      "min": 0,
+      "max": 10000000,
+      "step": 50000,
+      "unit": "$",
+      "label": {
+        "en": "Decontamination cost",
+        "de": "Kosten der Dekontamination"
+      }
+    },
+    {
+      "key": "cleanup_hold_seconds",
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "s",
+      "label": {
+        "en": "Hold E for decontamination",
+        "de": "E halten für Dekontamination"
+      }
+    },
+    {
+      "key": "fires",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Blast starts fires (Server Fire)",
+        "de": "Explosion löst Brände aus (Server Fire)"
+      },
+      "help": {
+        "en": "Needs Server Fire 0.2.1 or newer.",
+        "de": "Braucht Server Fire 0.2.1 oder neuer."
+      }
+    },
+    {
+      "key": "randomness",
+      "type": "number",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": {
+        "en": "Randomness",
+        "de": "Zufall"
+      },
+      "help": {
+        "en": "How much malfunctions differ from each other.",
+        "de": "Wie stark sich Störfälle voneinander unterscheiden."
+      }
+    },
+    {
+      "key": "sound",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Alarm sounds",
+        "de": "Alarmtöne"
+      }
+    },
+    {
+      "key": "light",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Warning lights",
+        "de": "Warnlichter"
+      }
+    },
+    {
+      "key": "banner",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Warning banner",
+        "de": "Warn-Banner"
+      },
+      "help": {
+        "en": "A box at the top of the screen: what is happening, which reactor, where it is and what to do.",
+        "de": "Ein Feld oben in der Bildmitte: was passiert, welcher Reaktor, wo er steht und was zu tun ist."
+      }
+    },
+    {
+      "key": "test_key",
+      "type": "bool",
+      "default": true,
+      "label": {
+        "en": "Test keys Ctrl+Shift+K / L",
+        "de": "Testtasten Strg+Umschalt+K / L"
+      },
+      "help": {
+        "en": "K: malfunction at the reactor you look at. L: every reactor calm again.",
+        "de": "K: Störfall am Reaktor, den du ansiehst. L: alle Reaktoren wieder ruhig."
+      }
+    }
+  ]
+}
