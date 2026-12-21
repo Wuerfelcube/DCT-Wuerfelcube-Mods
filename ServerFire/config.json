@@ -19,5 +19,5 @@
   "rekindle_chance": 15,
   "sound": true,
   "light": true,
-  "test_key": true
+  "test_key": false
 }

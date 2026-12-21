@@ -29,5 +29,5 @@
   "randomness": 50,
   "sound": true,
   "light": true,
-  "test_key": true
+  "test_key": false
 }

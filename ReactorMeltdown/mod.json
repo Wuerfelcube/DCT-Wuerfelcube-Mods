@@ -1,7 +1,7 @@
 {
   "id": "ReactorMeltdown",
   "name": "Reactor Meltdown",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": "Wuerfelcube",
   "description": "Reactors can have a malfunction and heat up. Shut them down in time (hold E), or the core melts: every rack it feeds and every rack around goes dark until you decontaminate the site.",
   "descriptions": {
@@ -300,7 +300,7 @@
     {
       "key": "test_key",
       "type": "bool",
-      "default": true,
+      "default": false,
       "label": {
         "en": "Test keys Ctrl+Shift+K / L",
         "de": "Testtasten Strg+Umschalt+K / L"

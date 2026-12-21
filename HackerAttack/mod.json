@@ -1,7 +1,7 @@
 {
   "id": "HackerAttack",
   "name": "Hacker Attack",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "author": "Wuerfelcube",
   "description": "Hackers break in: ransomware, DDoS, data theft and crypto mining, each with its own minigame on the monitor of a security terminal you build. Port scans warn you before an attack, and the firewall can be upgraded.",
   "descriptions": {
@@ -447,10 +447,10 @@
     {
       "key": "test_key",
       "type": "bool",
-      "default": true,
+      "default": false,
       "label": {
-        "en": "Test keys Ctrl+Shift+H / G / J / U / I",
-        "de": "Testtasten Strg+Umschalt+H / G / J / U / I"
+        "en": "Test keys Ctrl+Shift+H / P / J / U / I",
+        "de": "Testtasten Strg+Umschalt+H / P / J / U / I"
       },
       "help": {
         "en": "H: attack now (each press the next kind). G: port scan. J: end it. U: terminal from anywhere. I: test the display.",

@@ -54,14 +54,14 @@ Am einfachsten installiert der [ModRack Launcher](https://github.com/ModworksDCT
 2. UE4SS und DCT ModKit installieren (siehe oben), falls noch nicht geschehen.
 3. Den Ordner `ServerFire` aus der ZIP nach `...\steamapps\common\DataCenter Tycoon\DCTMods\` kopieren,
    sodass es `DCTMods\ServerFire\mod.json` gibt.
-4. Spiel starten und einen Spielstand laden. In `ue4ss\UE4SS.log` steht dann `Server Fire 0.4.1 loaded`.
+4. Spiel starten und einen Spielstand laden. In `ue4ss\UE4SS.log` steht dann `Server Fire 0.4.2 loaded`.
 
 ## Testen
 
+Die Testtasten sind ab Werk aus. Einschalten: Einstellung `test_key` auf `true` (Launcher oder `config.json`).
+
 - **Strg+Umschalt+F:** setzt das Rack in Brand, das du gerade ansiehst.
 - **Strg+Umschalt+G:** löscht alle Brände auf einmal (Notausschalter).
-
-Die Testtasten lassen sich in den Einstellungen ausschalten (`test_key`).
 
 ## Einstellungen
 
@@ -85,13 +85,14 @@ Im ModRack Launcher oder in `config.json`. **Strg+F7** im Spiel liest die Datei 
 | `rekindle_chance` | 15 | Chance in %, dass ein gelöschtes Feuer wieder aufflammt |
 | `sound` | true | Feueralarm und Löschgeräusch |
 | `light` | true | Flackerndes Feuerlicht |
-| `test_key` | true | Testtasten Strg+Umschalt+F / G |
+| `test_key` | false | Testtasten Strg+Umschalt+F / G |
 
 ## Gut zu wissen
 
+- **0.4.2:** Testtasten ab Werk aus, MIT-Lizenz.
 - Die Mod ist im Spiel erst teilweise getestet. Die Spielregeln (Ausbruch, Wachsen, Ausbreitung, Löschen, Speichern) sind
   mit `lua5.4 tests/sim.lua` außerhalb des Spiels getestet. Wenn etwas nicht klappt, schick bitte den Teil von
   `ue4ss\UE4SS.log` mit `[ServerFire]`.
 - Ein Brand richtet keinen bleibenden Schaden an: das Rack steht nur still und verdient nichts, solange es brennt.
 
-Inoffizielle Fan-Mod, nicht vom Entwickler des Spiels. Teile des Codes stammen aus Office Cat von EvilGnome93 (MIT, siehe THIRD_PARTY.txt).
+Lizenz: MIT, siehe LICENSE. Inoffizielle Fan-Mod, nicht vom Entwickler des Spiels. Teile des Codes stammen aus Office Cat von EvilGnome93 (MIT, siehe THIRD_PARTY.txt).

@@ -1,7 +1,7 @@
 {
   "id": "ServerFire",
   "name": "Server Fire",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "author": "Wuerfelcube",
   "description": "Racks can catch fire, especially overloaded or badly cooled ones. The fire switches the rack off, grows and spreads to neighbouring racks until you put it out by hand (hold E).",
   "descriptions": {
@@ -225,10 +225,10 @@
     {
       "key": "test_key",
       "type": "bool",
-      "default": true,
+      "default": false,
       "label": {
-        "en": "Test key Ctrl+Shift+F",
-        "de": "Testtaste Strg+Umschalt+F"
+        "en": "Test keys Ctrl+Shift+F / G",
+        "de": "Testtasten Strg+Umschalt+F / G"
       },
       "help": {
         "en": "Sets the rack you look at on fire.",

@@ -17,4 +17,6 @@ Each mod has its own [release](../../releases) with one ZIP. Extract it into `Da
 The detailed readmes in the mod folders are in German. Something broken? Open an issue with the part of
 `ue4ss\UE4SS.log` that names the mod.
 
-Parts of the code come from Office Cat by EvilGnome93 (MIT), see `THIRD_PARTY.txt` in each mod.
+## License
+
+MIT, see [LICENSE](LICENSE). Parts of the code come from Office Cat by EvilGnome93 (MIT), see `THIRD_PARTY.txt` in each mod.

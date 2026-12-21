@@ -15,7 +15,7 @@ local DEFAULTS = {
   warn_level = 60, critical_level = 85,
   scram_hold_seconds = 3, scram_offline_seconds = 30, safe_minutes = 5,
   blast_radius = 2000, cleanup_hold_seconds = 8, cleanup_cost = 250000, fires = true,
-  randomness = 50, sound = true, light = true, test_key = true, banner = true,
+  randomness = 50, sound = true, light = true, test_key = false, banner = true,
 }
 
 local function clamp(v, lo, hi, def)

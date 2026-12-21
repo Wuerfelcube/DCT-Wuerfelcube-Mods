@@ -54,10 +54,12 @@ erkennt, was gebaut wurde und „Reactor“ im Namen hat.
    [ModRack Launcher](https://github.com/ModworksDCT/DCT-Launcher)).
 3. Den Ordner `ReactorMeltdown` aus der ZIP nach `...\steamapps\common\DataCenter Tycoon\DCTMods\` kopieren,
    sodass es `DCTMods\ReactorMeltdown\mod.json` gibt.
-4. Spiel starten und einen Spielstand laden. In `ue4ss\UE4SS.log` steht dann `Reactor Meltdown 0.3.0 loaded` und
+4. Spiel starten und einen Spielstand laden. In `ue4ss\UE4SS.log` steht dann `Reactor Meltdown 0.3.1 loaded` und
    eine Zeile `N reactor(s) found` mit jedem gefundenen Reaktor.
 
 ## Testen
+
+Die Testtasten sind ab Werk aus. Einschalten: Einstellung `test_key` auf `true` (Launcher oder `config.json`).
 
 - **Strg+Umschalt+K:** Störfall am Reaktor, den du ansiehst (startet gleich bei 80 %).
 - **Strg+Umschalt+L:** alle Reaktoren sofort kalt und sauber, alle Racks wieder an (Notausschalter).
@@ -87,10 +89,11 @@ Im ModRack Launcher oder in `config.json`. **Strg+F7** im Spiel liest die Datei 
 | `sound` | true | Alarm, Explosion und Abschaltgeräusch |
 | `light` | true | Warnlichter |
 | `banner` | true | Warn-Banner oben in der Bildmitte |
-| `test_key` | true | Testtasten Strg+Umschalt+K / L |
+| `test_key` | false | Testtasten Strg+Umschalt+K / L |
 
 ## Gut zu wissen
 
+- **0.3.1:** Testtasten ab Werk aus, MIT-Lizenz.
 - **0.3.0: Warn-Banner.** Sobald ein Reaktor Ärger macht, steht oben in der Bildmitte ein großes Feld: was los ist
   (Störfall, heiß, kritisch, Kernschmelze, Notabschaltung), welcher Reaktor, wie heiß, wie weit weg und in welcher
   Richtung, ein Countdown bis zur Kernschmelze und was du tun musst. Kurze Meldungen (abgeschaltet, dekontaminiert,
@@ -111,4 +114,4 @@ Im ModRack Launcher oder in `config.json`. **Strg+F7** im Spiel liest die Datei 
 - Der Reaktor selbst wird nicht abgerissen: Die Mod schaltet die Racks ab, die an ihm hängen.
 - Wenn etwas nicht klappt, schick bitte den Teil von `ue4ss\UE4SS.log` mit `[ReactorMeltdown]`.
 
-Inoffizielle Fan-Mod, nicht vom Entwickler des Spiels. Teile des Codes stammen aus Office Cat von EvilGnome93 (MIT, siehe THIRD_PARTY.txt).
+Lizenz: MIT, siehe LICENSE. Inoffizielle Fan-Mod, nicht vom Entwickler des Spiels. Teile des Codes stammen aus Office Cat von EvilGnome93 (MIT, siehe THIRD_PARTY.txt).

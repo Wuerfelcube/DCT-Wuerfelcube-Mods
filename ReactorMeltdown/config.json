@@ -18,5 +18,5 @@
   "sound": true,
   "light": true,
   "banner": true,
-  "test_key": true
+  "test_key": false
 }

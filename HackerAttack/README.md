@@ -21,7 +21,7 @@ Minigame auf dem Monitor. Vor manchen Angriffen warnt ein Port-Scan, und die Fir
 Beginnt ein Angriff oder Port-Scan, erscheint **in der Bildmitte eine große, blinkende Alarm-Meldung** mit Sirene:
 was los ist und „Geh zum Sicherheitsterminal (12 m, rechts) und drück E!“. Solange der Angriff läuft, kommt sie jede
 Minute wieder (`alarm_repeat`). Kann die Mod die Anzeige nicht bauen, kommen stattdessen alle 20 Sekunden Meldungen
-oben rechts. **Strg+Umschalt+I** zeigt Alarm und Infofeld zum Test, ganz ohne Angriff.
+oben rechts. **Strg+Umschalt+I** (mit `test_key`) zeigt Alarm und Infofeld zum Test, ganz ohne Angriff.
 
 Warum gehen Racks aus? Ransomware sperrt Racks (aus), und DDoS-Wellen legen Racks für ein paar Sekunden lahm. Wer das
 nicht will, stellt `switch_off` auf `false`: Dann laufen die Racks weiter, und die Angriffe kosten nur Geld. Auch
@@ -96,13 +96,15 @@ Terminal die Hintertür zu finden. Schaffst du es, fällt der Angriff aus. Verli
 3. Den Ordner `HackerAttack` aus der ZIP nach `...\steamapps\common\DataCenter Tycoon\DCTMods\` kopieren,
    sodass es `DCTMods\HackerAttack\mod.json` gibt. Eine ältere Version vorher löschen.
 4. Spiel **neu starten** (neue Bauteile kommen nur beim Spielstart dazu) und einen Spielstand laden. In
-   `ue4ss\UE4SS.log` steht dann `Hacker Attack 0.5.0 loaded` und `N rack(s), N security terminal(s)`.
+   `ue4ss\UE4SS.log` steht dann `Hacker Attack 0.5.1 loaded` und `N rack(s), N security terminal(s)`.
 
 ## Testen
 
+Die Testtasten sind ab Werk aus. Einschalten: Einstellung `test_key` auf `true` (Launcher oder `config.json`).
+
 - **Strg+Umschalt+H:** sofort ein Angriff (Stufe 2). Jeder Druck nimmt die nächste Art: Ransomware, DDoS,
   Datendiebstahl, Krypto-Mining.
-- **Strg+Umschalt+G:** sofort ein Port-Scan.
+- **Strg+Umschalt+P:** sofort ein Port-Scan.
 - **Strg+Umschalt+J:** Angriff oder Scan beenden, alle Racks wieder an (Notausschalter).
 - **Strg+Umschalt+U:** das Terminal von überall öffnen, falls das Terminal oder sein E-Prompt nicht klappt.
 
@@ -139,10 +141,11 @@ Im ModRack Launcher oder in `config.json`. **Strg+F7** im Spiel liest die Datei 
 | `light` | true | Warnlicht am Terminal |
 | `switch_off` | true | Angriffe schalten Racks aus (Ransomware, DDoS). `false`: Racks laufen weiter, es kostet nur Geld |
 | `alarm_repeat` | 60 | Alarm in der Bildmitte alle so viele Sekunden wiederholen, solange der Angriff läuft. 0 = nur einmal |
-| `test_key` | true | Testtasten Strg+Umschalt+H / G / J / U / I |
+| `test_key` | false | Testtasten Strg+Umschalt+H / P / J / U / I |
 
 ## Gut zu wissen
 
+- **0.5.1:** Testtasten ab Werk aus, MIT-Lizenz. Der Port-Scan zum Testen liegt jetzt auf Strg+Umschalt+P (vorher G, wie das Löschen in Server Fire).
 - **0.5.0:** Große Alarm-Meldung in der Bildmitte mit Ton, Wiederholung, Ersatzmeldungen, Testtaste Strg+Umschalt+I, Einstellung `switch_off`.
 - **0.4.0:** Infofeld am Bildschirmrand und Lichtsäule über dem Terminal, damit klar ist, was passiert und was zu tun ist.
 - **0.3.1:** Die Warnzeichen über den Racks saßen an der Decke, weil das Spiel ein Rack mitsamt Kabeln bis zur Decke
@@ -162,4 +165,4 @@ Im ModRack Launcher oder in `config.json`. **Strg+F7** im Spiel liest die Datei 
   ist noch nicht getestet.
 - Wenn etwas nicht klappt, schick bitte den Teil von `ue4ss\UE4SS.log` mit `[HackerAttack]`.
 
-Inoffizielle Fan-Mod, nicht vom Entwickler des Spiels. Teile des Codes stammen aus Office Cat von EvilGnome93 (MIT, siehe THIRD_PARTY.txt).
+Lizenz: MIT, siehe LICENSE. Inoffizielle Fan-Mod, nicht vom Entwickler des Spiels. Teile des Codes stammen aus Office Cat von EvilGnome93 (MIT, siehe THIRD_PARTY.txt).

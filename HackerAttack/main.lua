@@ -19,7 +19,7 @@ local DEFAULTS = {
   steal_per_minute = 2000, ransom = 60000, give_up_minutes = 15,
   wave_every = 30, wave_seconds = 12, upload_minutes = 5, breach_fine = 150000, fires = true, fire_chance = 4,
   lockout_seconds = 20, fail_spread = 2, safe_minutes = 10, switch_off = true, alarm_repeat = 60,
-  randomness = 50, sound = true, light = true, test_key = true,
+  randomness = 50, sound = true, light = true, test_key = false,
 }
 
 local function clamp(v, lo, hi, def)
@@ -744,8 +744,8 @@ DCT.key("H", { "CONTROL", "SHIFT" }, function()
   if not attack.start(kind, 2, "test") then texts.say("no_racks") end
 end)
 
--- Ctrl+Shift+G: a port scan now (warning before an attack).
-DCT.key("G", { "CONTROL", "SHIFT" }, function()
+-- Ctrl+Shift+P: a port scan now (warning before an attack).
+DCT.key("P", { "CONTROL", "SHIFT" }, function()
   if not cfg.test_key or not active or not host() then return end
   if attack.attack or attack.scan then texts.say("busy"); return end
   attack.start_scan(nil, 2)

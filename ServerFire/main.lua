@@ -12,7 +12,7 @@ local DEFAULTS = {
   spread_seconds = 20, spread_chance = 25, spread_radius = 150, max_fires = 12,
   extinguish_seconds = { 2, 3.5, 5 }, safe_seconds = 120,
   randomness = 60, spark_chance = 10, rekindle_chance = 15,
-  sound = true, light = true, test_key = true,
+  sound = true, light = true, test_key = false,
 }
 
 local function clamp(v, lo, hi, def)
