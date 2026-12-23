@@ -12,7 +12,7 @@ local countdown = require("countdown")
 
 local DEFAULTS = {
   enabled = true, language = "auto",
-  incident_minutes = 45, heat_minutes = 3, overload_load = 90, overload_minutes = 8, cool_minutes = 3,
+  malfunction_minutes = 120, min_gap_minutes = 20, heat_minutes = 3, overload_from = 101, overload_minutes = 8, cool_minutes = 3,
   warn_level = 60, critical_level = 85,
   scram_hold_seconds = 3, scram_offline_seconds = 30, safe_minutes = 5,
   blast_radius = 2000, cleanup_hold_seconds = 8, cleanup_cost = 250000, fires = true,
@@ -28,9 +28,10 @@ end
 local cfg
 local function read_settings()
   local c = DCT.config(DEFAULTS)
-  c.incident_minutes = clamp(c.incident_minutes, 1, 10000, 45)
+  c.malfunction_minutes = clamp(c.malfunction_minutes, 1, 10000, 120)
+  c.min_gap_minutes = clamp(c.min_gap_minutes, 0, 10000, 20)
   c.heat_minutes = clamp(c.heat_minutes, 0.25, 600, 3)
-  c.overload_load = clamp(c.overload_load, 50, 101, 90)
+  c.overload_from = clamp(c.overload_from, 50, 101, 101)
   c.overload_minutes = clamp(c.overload_minutes, 0.5, 600, 8)
   c.cool_minutes = clamp(c.cool_minutes, 0.1, 600, 3)
   c.critical_level = clamp(c.critical_level, 2, 99, 85)

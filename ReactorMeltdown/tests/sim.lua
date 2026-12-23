@@ -53,7 +53,7 @@ core.view = { show = function() shown = shown + 1 end, clear = function() end }
 local auto_scram = false
 core.emit = function(e, c) events[e] = (events[e] or 0) + 1; if auto_scram and e == "incident" then scram_next = c end end
 
-local base = { enabled = false, incident_minutes = 45, heat_minutes = 3, overload_load = 90, overload_minutes = 8,
+local base = { enabled = false, malfunction_minutes = 120, min_gap_minutes = 20, heat_minutes = 3, overload_from = 90, overload_minutes = 8,
   cool_minutes = 3, warn_level = 60, critical_level = 85, scram_offline_seconds = 30, safe_minutes = 5,
   blast_radius = 600, cleanup_cost = 250000, fires = false, randomness = 0 }
 local function cfg(over) local c = {} for k, v in pairs(base) do c[k] = v end for k, v in pairs(over or {}) do c[k] = v end core.cfg = c end
@@ -115,7 +115,7 @@ check(c.molten, "melts from 99 %")
 core.clean_up(c)
 check(not racks[3].on and racks[4].on, "a rack that was off before the meltdown stays off")
 
--- 7. Overload heats without a malfunction; worn reactors faster
+-- 7. Overload (when switched on) heats without a malfunction; worn reactors faster
 world(); cfg(); core.reset(); events = {}
 reactors[1].load = 1.0
 run(8 * 60 - 10)
@@ -127,12 +127,20 @@ reactors[1].load, reactors[1].wear = 1.0, 1.0
 run(4 * 60 + 5)
 check(core.core(reactors[1]).molten, "a worn reactor at full load melts twice as fast")
 
--- 8. Malfunctions break out on their own, about once per incident_minutes
-world(); cfg({ enabled = true, incident_minutes = 5 }); core.reset(); events = {}
+-- 8. Malfunctions break out on their own: rarely, irregularly, never closer than the minimum gap
+world(); cfg({ enabled = true }); core.reset(); events = {}
 math.randomseed(7); auto_scram = true
-for _ = 1, 7200 do core.tick(0.5); if scram_next then core.scram(scram_next); scram_next = nil end end
-auto_scram = false
-check((events.incident or 0) >= 4, "malfunctions on their own (" .. (events.incident or 0) .. " in an hour at 5 min)")
+local starts, last_start = {}, nil
+local plain_emit = core.emit
+core.emit = function(e, c) if e == "incident" then starts[#starts + 1] = core.now end plain_emit(e, c) end
+for _ = 1, 2 * 3600 * 50 do core.tick(0.5); if scram_next then core.scram(scram_next); scram_next = nil end end  -- 50 hours
+core.emit = plain_emit; auto_scram = false
+local gaps, least, most, sum = {}, math.huge, 0, 0
+for i = 2, #starts do local g = (starts[i] - starts[i - 1]) / 60; gaps[#gaps + 1] = g; least = math.min(least, g); most = math.max(most, g); sum = sum + g end
+check(starts[1] >= 20 * 60, string.format("no malfunction in the first 20 min after loading (first after %.0f min)", starts[1] / 60))
+check(#starts >= 15 and #starts <= 40, "about one every 2 hours (" .. #starts .. " in 50 hours)")
+check(least >= 20, string.format("never two within 20 min (shortest gap %.0f min)", least))
+check(most >= 3 * least and most > 180, string.format("irregular: gaps from %.0f to %.0f min", least, most))
 
 -- 9. With Server Fire, the blast sets racks on fire
 world(); cfg({ fires = true }); core.reset(); events = {}

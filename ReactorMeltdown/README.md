@@ -8,13 +8,14 @@ erkennt, was gebaut wurde und „Reactor“ im Namen hat.
 
 ## Was die Mod macht
 
-- **Störfall:** Im Schnitt bekommt alle 45 Minuten ein Reaktor einen Störfall. Stark ausgelastete und abgenutzte
-  Reaktoren (niedriger Zustand) trifft es öfter. Oben rechts kommt eine Meldung.
+- **Störfall:** Im Schnitt gibt es alle 2 Stunden einen Störfall, über alle Reaktoren zusammen. Die Abstände sind
+  unregelmäßig: mal nach 25 Minuten, mal erst nach 5 Stunden, aber nie zwei innerhalb von 20 Minuten. Nach dem Laden
+  ist mindestens 20 Minuten Ruhe. Stark ausgelastete und abgenutzte Reaktoren (niedriger Zustand) trifft es öfter.
 - **Aufheizen:** Bei einem Störfall steigt die Kerntemperatur. Bei halber Last dauert es etwa 3 Minuten bis 100 %,
   bei voller Last und abgenutztem Reaktor deutlich kürzer. Über dem Reaktor leuchtet eine Warnlampe, daneben zeigt
   eine Säule die Temperatur (grün, gelb, rot). Ab 60 % Warnung, ab 85 % kritisch mit Alarm.
-- **Überlastung:** Auch ohne Störfall heizt sich ein Reaktor auf, wenn er über 90 % ausgelastet ist (bei Volllast etwa
-  8 Minuten bis zur Kernschmelze). Sinkt die Last, kühlt er wieder ab.
+- **Überlastung (ab Werk aus):** Mit `overload_from` z. B. 90 heizt sich ein Reaktor auch ohne Störfall auf, wenn er
+  über 90 % ausgelastet ist (bei Volllast etwa 8 Minuten bis zur Kernschmelze). Sinkt die Last, kühlt er wieder ab.
 - **Notabschaltung (SCRAM):** Zum Reaktor gehen, ihn ansehen und **E 3 Sekunden halten**. Der Störfall ist vorbei,
   der Kern kühlt in 30 Sekunden ab. Dafür haben die angeschlossenen Racks 30 Sekunden lang keinen Strom.
   Danach hat der Reaktor 5 Minuten Ruhe vor dem nächsten Störfall.
@@ -54,7 +55,7 @@ erkennt, was gebaut wurde und „Reactor“ im Namen hat.
    [ModRack Launcher](https://github.com/ModworksDCT/DCT-Launcher)).
 3. Den Ordner `ReactorMeltdown` aus der ZIP nach `...\steamapps\common\DataCenter Tycoon\DCTMods\` kopieren,
    sodass es `DCTMods\ReactorMeltdown\mod.json` gibt.
-4. Spiel starten und einen Spielstand laden. In `ue4ss\UE4SS.log` steht dann `Reactor Meltdown 0.3.3 loaded` und
+4. Spiel starten und einen Spielstand laden. In `ue4ss\UE4SS.log` steht dann `Reactor Meltdown 0.4.0 loaded` und
    eine Zeile `N reactor(s) found` mit jedem gefundenen Reaktor.
 
 ## Testen
@@ -72,9 +73,10 @@ Im ModRack Launcher oder in `config.json`. **Strg+F7** im Spiel liest die Datei 
 |---|---|---|
 | `enabled` | true | Neue Störfälle an/aus |
 | `language` | auto | `auto` (wie im Spiel), `de` oder `en` |
-| `incident_minutes` | 45 | Durchschnittliche Zeit zwischen zwei Störfällen (Minuten) |
+| `malfunction_minutes` | 120 | Durchschnittliche Zeit zwischen zwei Störfällen, über alle Reaktoren (Minuten). Die Abstände sind unregelmäßig |
+| `min_gap_minutes` | 20 | Kürzester Abstand zwischen zwei Störfällen, auch nach dem Laden (Minuten) |
 | `heat_minutes` | 3 | Minuten vom Störfall bis zur Kernschmelze bei halber Last |
-| `overload_load` | 90 | Ab dieser Auslastung (%) heizt sich ein Reaktor auch ohne Störfall auf. 101 = nie |
+| `overload_from` | 101 | Ab dieser Auslastung (%) heizt sich ein Reaktor auch ohne Störfall auf. 101 = nie (Standard) |
 | `overload_minutes` | 8 | Minuten bis zur Kernschmelze bei Volllast ohne Störfall |
 | `cool_minutes` | 3 | Minuten zum Abkühlen von 100 % auf kalt |
 | `warn_level` | 60 | Warnung ab (%) |
@@ -93,6 +95,9 @@ Im ModRack Launcher oder in `config.json`. **Strg+F7** im Spiel liest die Datei 
 
 ## Gut zu wissen
 
+- **0.4.0:** Störfälle viel seltener und unregelmäßiger: im Schnitt alle 2 Stunden statt alle 45 Minuten, mindestens
+  20 Minuten Abstand, Überlastung ohne Störfall ab Werk aus. Die Einstellungen heißen neu (`malfunction_minutes`,
+  `min_gap_minutes`, `overload_from`), damit alte Werte aus einer `config.json` nicht weiter gelten.
 - **0.3.3:** Koop mit echten Mitspielern bestätigt. Am Spielablauf ändert sich nichts.
 - **0.3.2:** Der Countdown bis zur Kernschmelze zählt jetzt gleichmäßig herunter statt hoch und runter zu springen. Erste stabile Version, im Spiel getestet.
 - **0.3.1:** Testtasten ab Werk aus, MIT-Lizenz.

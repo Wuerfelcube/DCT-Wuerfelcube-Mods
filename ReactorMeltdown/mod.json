@@ -1,7 +1,7 @@
 {
   "id": "ReactorMeltdown",
   "name": "Reactor Meltdown",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "author": "Wuerfelcube",
   "description": "Reactors can have a malfunction and heat up. Shut them down in time (hold E), or the core melts: every rack it feeds and every rack around goes dark until you decontaminate the site.",
   "descriptions": {
@@ -57,20 +57,37 @@
       ]
     },
     {
-      "key": "incident_minutes",
+      "key": "malfunction_minutes",
       "type": "number",
-      "default": 45,
-      "min": 1,
-      "max": 600,
-      "step": 1,
+      "default": 120,
+      "min": 10,
+      "max": 1440,
+      "step": 10,
       "unit": "min",
       "label": {
         "en": "Average time between malfunctions",
         "de": "Durchschnittliche Zeit zwischen Störfällen"
       },
       "help": {
-        "en": "On average one reactor gets a malfunction in this time. Busy and worn reactors more often.",
-        "de": "Im Schnitt bekommt in dieser Zeit ein Reaktor einen Störfall. Stark ausgelastete und abgenutzte öfter."
+        "en": "Across all reactors. The gaps are irregular: often shorter, now and then much longer.",
+        "de": "Über alle Reaktoren zusammen. Die Abstände sind unregelmäßig: oft kürzer, ab und zu viel länger."
+      }
+    },
+    {
+      "key": "min_gap_minutes",
+      "type": "number",
+      "default": 20,
+      "min": 0,
+      "max": 600,
+      "step": 5,
+      "unit": "min",
+      "label": {
+        "en": "Shortest time between malfunctions",
+        "de": "Kürzester Abstand zwischen Störfällen"
+      },
+      "help": {
+        "en": "Also the quiet time after loading a save.",
+        "de": "Auch die Ruhezeit nach dem Laden eines Spielstands."
       }
     },
     {
@@ -91,9 +108,9 @@
       }
     },
     {
-      "key": "overload_load",
+      "key": "overload_from",
       "type": "number",
-      "default": 90,
+      "default": 101,
       "min": 50,
       "max": 101,
       "step": 1,
@@ -103,8 +120,8 @@
         "de": "Überlastung ab"
       },
       "help": {
-        "en": "Above this load a reactor heats up even without a malfunction. 101: never.",
-        "de": "Über dieser Auslastung heizt sich ein Reaktor auch ohne Störfall auf. 101: nie."
+        "en": "Above this load a reactor heats up even without a malfunction. 101: never (default).",
+        "de": "Über dieser Auslastung heizt sich ein Reaktor auch ohne Störfall auf. 101: nie (Standard)."
       }
     },
     {

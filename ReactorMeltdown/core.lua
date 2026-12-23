@@ -4,10 +4,10 @@
 local M = {
   cores = {},     -- reactor key -> state
   now = 0,        -- seconds of play since the mod started
-  next_check = 0,
+  next_at = 0,    -- when the next malfunction is due
 }
 
-M.CHECK = 10    -- s between rolls for a new malfunction
+M.RETRY = 300   -- s: no reactor could take the malfunction, try again so much later
 
 -- Filled by main.lua (or the test):
 -- env: reactors(), valid(r), key(r), pos(r) -> x, y, z, load(r) -> 0..1, wear(r) -> 0..1, name(r),
@@ -32,9 +32,19 @@ function M.level(c)
   return "ok"
 end
 
+-- Time until the next malfunction: irregular (most gaps shorter than the average, now and then a very long one,
+-- like the time between real failures), never less than the minimum gap.
+function M.gap()
+  local avg = (tonumber(M.cfg.malfunction_minutes) or 120) * 60
+  local least = (tonumber(M.cfg.min_gap_minutes) or 20) * 60
+  local f = math.min(5, -math.log(1 - rnd() * 0.999))      -- exponential, mean 1
+  return math.max(least, avg * f)
+end
+
 function M.reset()
   for _, c in pairs(M.cores) do M.view.clear(c) end
-  M.cores, M.next_check = {}, M.now + M.CHECK
+  M.cores = {}
+  M.next_at = M.now + M.gap()
 end
 
 -- The state of a reactor, made when first seen.
@@ -94,6 +104,7 @@ function M.start_incident(r, why, heat)
   if c.molten or c.incident then return nil end
   if why ~= "test" and (c.safe_until > M.now or c.scram_until > M.now) then return nil end
   c.incident = true
+  M.next_at = math.max(M.next_at, M.now + M.gap())   -- the next one only after a new gap
   c.temper = math.max(0.4, 1 + wild() * 0.6 * (rnd() * 2 - 1))   -- some malfunctions are worse than others
   if heat then c.heat = math.max(c.heat, heat) end
   M.emit("incident", c)
@@ -175,7 +186,7 @@ local function rate(c)
   if c.incident then
     return 100 / (cfg.heat_minutes * 60) * (0.5 + load) * (1 + wear) * c.temper
   end
-  local over = cfg.overload_load / 100
+  local over = (tonumber(cfg.overload_from) or 101) / 100
   if load > over and over < 1 then
     return 100 / (cfg.overload_minutes * 60) * (load - over) / (1 - over) * (1 + wear)
   end
@@ -187,8 +198,6 @@ function M.rate(c) return rate(c) end
 
 -- Picks a reactor for a malfunction: busy and worn ones more often.
 local function roll_incident(list)
-  if not M.cfg.enabled then return end
-  if rnd() >= M.CHECK / (M.cfg.incident_minutes * 60) then return end
   local env, total, pool = M.env, 0, {}
   for _, r in ipairs(list) do
     local c = core_of(r)
@@ -198,7 +207,7 @@ local function roll_incident(list)
       pool[#pool + 1] = { r = r, w = w }
     end
   end
-  if total <= 0 then return end
+  if total <= 0 then M.next_at = M.now + M.RETRY; return end
   local pick = rnd() * total
   for _, e in ipairs(pool) do
     pick = pick - e.w
@@ -259,9 +268,8 @@ function M.tick(dt)
     end
   end
 
-  if M.now >= M.next_check then
-    M.next_check = M.now + M.CHECK
-    roll_incident(list)
+  if M.now >= M.next_at then
+    if M.cfg.enabled then roll_incident(list) else M.next_at = M.now + M.gap() end
   end
 end
 

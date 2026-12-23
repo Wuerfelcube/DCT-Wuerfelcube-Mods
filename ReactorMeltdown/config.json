@@ -1,9 +1,10 @@
 {
   "enabled": true,
   "language": "auto",
-  "incident_minutes": 45,
+  "malfunction_minutes": 120,
+  "min_gap_minutes": 20,
   "heat_minutes": 3,
-  "overload_load": 90,
+  "overload_from": 101,
   "overload_minutes": 8,
   "cool_minutes": 3,
   "warn_level": 60,
