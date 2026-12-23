@@ -35,7 +35,7 @@ benachbarte Racks über. Löschen musst du ihn selbst: hingehen, auf das brennen
 - Alle sehen dieselben Brände, hören den Alarm und können löschen.
 - Wer später beitritt, bekommt den aktuellen Stand automatisch.
 - Die Testtasten gehen nur beim Host.
-- **Noch nicht mit echten Mitspielern getestet**, nur mit einem nachgebauten Spiel (Host und drei Gäste). Zeigt das Spiel einem
+- **Mit echten Mitspielern getestet und funktioniert.** Zeigt das Spiel einem
   Gast beim Halten von E keinen Fortschritt, trotzdem weiter halten: Die Mod zählt selbst mit. Das klappt nur mit der
   Taste E, nicht mit einer umgelegten Taste oder dem Gamepad.
 - Klappt etwas nicht, bitte `ue4ss\UE4SS.log` vom Host **und** von einem Gast schicken.
@@ -54,7 +54,7 @@ Am einfachsten installiert der [ModRack Launcher](https://github.com/ModworksDCT
 2. UE4SS und DCT ModKit installieren (siehe oben), falls noch nicht geschehen.
 3. Den Ordner `ServerFire` aus der ZIP nach `...\steamapps\common\DataCenter Tycoon\DCTMods\` kopieren,
    sodass es `DCTMods\ServerFire\mod.json` gibt.
-4. Spiel starten und einen Spielstand laden. In `ue4ss\UE4SS.log` steht dann `Server Fire 0.4.2 loaded`.
+4. Spiel starten und einen Spielstand laden. In `ue4ss\UE4SS.log` steht dann `Server Fire 0.4.3 loaded`.
 
 ## Testen
 
@@ -89,9 +89,10 @@ Im ModRack Launcher oder in `config.json`. **Strg+F7** im Spiel liest die Datei 
 
 ## Gut zu wissen
 
+- **0.4.3:** Erste stabile Version: im Spiel und im Koop getestet. Am Spielablauf ändert sich nichts.
 - **0.4.2:** Testtasten ab Werk aus, MIT-Lizenz.
-- Die Mod ist im Spiel erst teilweise getestet. Die Spielregeln (Ausbruch, Wachsen, Ausbreitung, Löschen, Speichern) sind
-  mit `lua5.4 tests/sim.lua` außerhalb des Spiels getestet. Wenn etwas nicht klappt, schick bitte den Teil von
+- Die Mod ist im Spiel getestet, auch im Koop. Die Spielregeln (Ausbruch, Wachsen, Ausbreitung, Löschen, Speichern)
+  prüft zusätzlich `lua5.4 tests/sim.lua` außerhalb des Spiels. Wenn etwas nicht klappt, schick bitte den Teil von
   `ue4ss\UE4SS.log` mit `[ServerFire]`.
 - Ein Brand richtet keinen bleibenden Schaden an: das Rack steht nur still und verdient nichts, solange es brennt.
 

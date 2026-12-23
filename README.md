@@ -10,8 +10,13 @@ Three disaster mods, built on [DCT ModKit](https://github.com/ModworksDCT/DCTMod
 | [ReactorMeltdown](ReactorMeltdown) | Reactors can heat up. Shut them down in time, or the core melts. |
 | [HackerAttack](HackerAttack) | Four kinds of hacker attacks, each with its own minigame at a security terminal. |
 
-**Test state:** only partly tested in game so far. Co-op is written for up to 4 players but has not been tested with
-real players yet. Back up your saves (`%LOCALAPPDATA%\AITycoon\Saved\SaveGames`) first.
+**Test state:**
+
+- **Server Fire:** stable. Tested in game, co-op included.
+- **Reactor Meltdown and Hacker Attack:** experimental. Only partly tested in game so far. Co-op is written for up to 4
+  players but has not been tested with real players yet.
+
+Back up your saves (`%LOCALAPPDATA%\AITycoon\Saved\SaveGames`) first.
 
 Each mod has its own [release](../../releases) with one ZIP. Extract it into `DataCenter Tycoon\DCTMods\`.
 The detailed readmes in the mod folders are in German. Something broken? Open an issue with the part of

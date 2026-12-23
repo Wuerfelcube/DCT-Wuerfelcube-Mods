@@ -1,7 +1,7 @@
 {
   "id": "ServerFire",
   "name": "Server Fire",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "author": "Wuerfelcube",
   "description": "Racks can catch fire, especially overloaded or badly cooled ones. The fire switches the rack off, grows and spreads to neighbouring racks until you put it out by hand (hold E).",
   "descriptions": {
@@ -9,7 +9,7 @@
   },
   "min_modkit": "0.8.7",
   "multiplayer": "any",
-  "coop": "testing",
+  "coop": "working",
   "settings": [
     {
       "key": "enabled",
