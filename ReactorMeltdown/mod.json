@@ -1,7 +1,7 @@
 {
   "id": "ReactorMeltdown",
   "name": "Reactor Meltdown",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "author": "Wuerfelcube",
   "description": "Reactors can have a malfunction and heat up. Shut them down in time (hold E), or the core melts: every rack it feeds and every rack around goes dark until you decontaminate the site.",
   "descriptions": {

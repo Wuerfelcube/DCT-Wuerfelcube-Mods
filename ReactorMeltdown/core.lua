@@ -182,6 +182,9 @@ local function rate(c)
   return -100 / (cfg.cool_minutes * 60)
 end
 
+-- For the countdown in the banner: % per second right now.
+function M.rate(c) return rate(c) end
+
 -- Picks a reactor for a malfunction: busy and worn ones more often.
 local function roll_incident(list)
   if not M.cfg.enabled then return end

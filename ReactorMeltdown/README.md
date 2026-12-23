@@ -54,7 +54,7 @@ erkennt, was gebaut wurde und „Reactor“ im Namen hat.
    [ModRack Launcher](https://github.com/ModworksDCT/DCT-Launcher)).
 3. Den Ordner `ReactorMeltdown` aus der ZIP nach `...\steamapps\common\DataCenter Tycoon\DCTMods\` kopieren,
    sodass es `DCTMods\ReactorMeltdown\mod.json` gibt.
-4. Spiel starten und einen Spielstand laden. In `ue4ss\UE4SS.log` steht dann `Reactor Meltdown 0.3.1 loaded` und
+4. Spiel starten und einen Spielstand laden. In `ue4ss\UE4SS.log` steht dann `Reactor Meltdown 0.3.2 loaded` und
    eine Zeile `N reactor(s) found` mit jedem gefundenen Reaktor.
 
 ## Testen
@@ -93,6 +93,7 @@ Im ModRack Launcher oder in `config.json`. **Strg+F7** im Spiel liest die Datei 
 
 ## Gut zu wissen
 
+- **0.3.2:** Der Countdown bis zur Kernschmelze zählt jetzt gleichmäßig herunter statt hoch und runter zu springen. Erste stabile Version, im Spiel getestet.
 - **0.3.1:** Testtasten ab Werk aus, MIT-Lizenz.
 - **0.3.0: Warn-Banner.** Sobald ein Reaktor Ärger macht, steht oben in der Bildmitte ein großes Feld: was los ist
   (Störfall, heiß, kritisch, Kernschmelze, Notabschaltung), welcher Reaktor, wie heiß, wie weit weg und in welcher
@@ -102,8 +103,8 @@ Im ModRack Launcher oder in `config.json`. **Strg+F7** im Spiel liest die Datei 
 - **0.2.1:** Die Effekte (Warnlampe, Rauch, Lichtblitz) sitzen jetzt am Reaktor statt an der Decke. Die Mod misst
   dafür die Form des Reaktors selbst und schreibt ins Log, wie (`reactor at ...: effect box from ...`).
 
-- **Im Spiel erst teilweise getestet.** Die Regeln (Aufheizen, Warnungen, Notabschaltung, Kernschmelze, Dekontamination,
-  Speichern) sind mit `lua5.4 tests/sim.lua` außerhalb des Spiels getestet.
+- **Im Spiel getestet.** Die Regeln (Aufheizen, Warnungen, Notabschaltung, Kernschmelze, Dekontamination,
+  Speichern) prüft zusätzlich `lua5.4 tests/sim.lua` außerhalb des Spiels.
 - Wie das Spiel die Auslastung eines Reaktors verrät, ist nicht dokumentiert. Die Mod probiert mehrere Wege und schreibt
   den, der klappt, ins Log (`reactor load read with ...`). Klappt keiner, rechnet sie mit 50 % Last: Störfälle gibt es
   dann trotzdem, nur die Überlastung ohne Störfall nicht.

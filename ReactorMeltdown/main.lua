@@ -8,6 +8,7 @@ local texts = require("texts")
 local sound = require("sound")
 local coop = require("coop")
 local alert = require("alert")
+local countdown = require("countdown")
 
 local DEFAULTS = {
   enabled = true, language = "auto",
@@ -401,6 +402,7 @@ DCT.on("map_loaded", function()
   pcall(DCT.blocks_clear)
   sound.forget()
   alert.forget()
+  countdown.forget()
   reactor_list, reactor_list_at, fed_cache = {}, -1e9, {}
 end)
 
@@ -435,7 +437,7 @@ DCT.on("data_reloaded", read_settings)    -- Ctrl+F7
 -- The warning banner ----------------------------------------------------------------------------------------------
 
 local RANK = { incident = 1, warm = 2, critical = 3, molten = 4 }
-local trend = {}     -- key -> { t, heat, rate }: how fast the core heats, for the countdown
+local banner_clock = 0  -- s, counted by the banner timer itself (os.clock is CPU time in the game)
 
 local function player_view()
   local ok, x, y, yaw = pcall(function()
@@ -468,22 +470,21 @@ end
 
 local function seconds(v) return (string.format("%.1f", v):gsub("%.0$", "")) end
 
-local function banner()
-  local now = os.clock()
+local function banner(dt)
+  banner_clock = banner_clock + dt
   local worst, worst_rank, worst_d, troubled = nil, 0, math.huge, 0
   local px, py = player_view()
   for _, list in ipairs({ core.cores, mirror }) do
     for key, c in pairs(list) do
       local scrammed = (c.scram_until or -1) > core.now
       local rank = c.molten and 4 or scrammed and 0.5 or c.incident and math.max(1, RANK[c.level] or 0) or RANK[c.level] or 0
-      -- countdown: heat per second over the last few seconds
-      local t = trend[key]
-      if not t or now - t.t > 10 then t = { t = now, heat = c.heat or 0 }; trend[key] = t
-      elseif now - t.t >= 2 then
-        local r = ((c.heat or 0) - t.heat) / (now - t.t)
-        t.rate = t.rate and (t.rate * 0.5 + r * 0.5) or r
-        t.t, t.heat = now, c.heat or 0
+      -- countdown: the host knows the exact heating, a guest measures it
+      local exact = nil
+      if list == core.cores and not c.molten then
+        local ok, r = pcall(core.rate, c)
+        exact = ok and r or nil
       end
+      c.eta = (not c.molten and not scrammed) and countdown.update(key, banner_clock, c.heat or 0, exact) or nil
       if rank > 0 and DCT.valid(c.reactor) then
         troubled = troubled + 1
         local d = 0
@@ -507,9 +508,7 @@ local function banner()
     alert.set({ tone = "info", title = texts.get("b_scram") .. more,
       lines = { texts.get("b_place_heat", name, heat, here), texts.get("b_scram_info") } })
   else
-    local t = trend[c.key]
-    local eta = nil
-    if t and t.rate and t.rate > 0.05 then eta = texts.get("b_eta", math.floor((100 - (c.heat or 0)) / t.rate + 0.5)) end
+    local eta = c.eta and texts.get("b_eta", c.eta) or nil
     local title = ({ critical = "b_critical", warm = "b_warm" })[c.level] or "b_incident"
     alert.set({ tone = c.level == "critical" and "danger" or "warning", title = texts.get(title) .. more,
       lines = { texts.get("b_place_heat", name, heat, here), eta or texts.get(c.incident and "b_rising" or "b_falling"),
@@ -534,7 +533,7 @@ DCT.every(LOOK_MS, function()
   banner_wait = banner_wait - 1
   if banner_wait <= 0 then
     banner_wait = 3
-    local ok, err = pcall(banner)
+    local ok, err = pcall(banner, 3 * LOOK_MS / 1000)
     if not ok then DCT.warn("banner: %s", tostring(err)) end
     alert.tick()
   end

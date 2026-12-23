@@ -13,8 +13,10 @@ Three disaster mods, built on [DCT ModKit](https://github.com/ModworksDCT/DCTMod
 **Test state:**
 
 - **Server Fire:** stable. Tested in game, co-op included.
-- **Reactor Meltdown and Hacker Attack:** experimental. Only partly tested in game so far. Co-op is written for up to 4
-  players but has not been tested with real players yet.
+- **Reactor Meltdown:** stable. Tested in game. Co-op is written for up to 4 players but is not confirmed with real
+  players yet.
+- **Hacker Attack:** experimental. Only partly tested in game so far. Co-op is written for up to 4 players but has not
+  been tested with real players yet.
 
 Back up your saves (`%LOCALAPPDATA%\AITycoon\Saved\SaveGames`) first.
 
